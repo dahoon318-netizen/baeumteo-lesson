@@ -19,12 +19,12 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%}
-body{background:var(--bg);color:var(--ink);font:400 clamp(17px,1.55vw,27px)/1.5 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow:hidden}
+body{background:var(--bg);color:var(--ink);font:400 clamp(16px,1.38vw,25px)/1.48 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow:hidden}
 .deck{display:flex;height:100vh;height:100dvh;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
 .deck::-webkit-scrollbar{display:none}
-.s{flex:0 0 100%;height:100%;scroll-snap-align:start;overflow-y:auto;padding:clamp(22px,4.2vw,72px) clamp(20px,5.5vw,96px) 96px;display:flex;flex-direction:column;gap:clamp(14px,2vw,30px)}
+.s{flex:0 0 100%;height:100%;scroll-snap-align:start;overflow-y:auto;padding:clamp(20px,3.2vw,56px) clamp(20px,5.5vw,96px) 84px;display:flex;flex-direction:column;gap:clamp(12px,1.5vw,24px)}
 h1,h2,h3,p{margin:0}
-h2{font-size:clamp(28px,3.3vw,56px);line-height:1.1;font-weight:700;text-wrap:balance;letter-spacing:-.01em}
+h2{font-size:clamp(26px,2.8vw,50px);line-height:1.1;font-weight:700;text-wrap:balance;letter-spacing:-.01em}
 h3{font-size:1.05em;font-weight:700;line-height:1.3}
 .sub{color:var(--soft)}
 .tag{display:inline-flex;align-items:center;gap:.5em;font-size:.72em;font-weight:600;color:var(--blue);background:var(--blueSoft);padding:.25em .8em;border-radius:99px;align-self:flex-start}
@@ -61,7 +61,7 @@ th{font-weight:700;background:var(--panel)}
 /* 시간표 */
 .sched{display:flex;flex-direction:column}
 .sched div{display:grid;grid-template-columns:7.2em minmax(0,1fr) auto;gap:1em;padding:.55em 0;border-bottom:1px solid var(--line);align-items:baseline}
-.sched time{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--blue)}
+.sched time{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--pc)}
 :root[data-theme=dark] .sched time{color:#9DB2FF}
 .sched .brk{color:var(--soft)}
 .sched em{font-style:normal;font-size:.8em;color:var(--soft);white-space:nowrap}
@@ -124,6 +124,44 @@ th{font-weight:700;background:var(--panel)}
 .nt{display:none}
 .nt h3{font-size:1em;margin-bottom:.6em}
 .nt ul{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:.6em}
+
+/* 교시별 색 */
+.s{--pc:var(--blue);position:relative}
+.s[data-part=prep]{--pc:#4A5A80}.s[data-part=p1]{--pc:#D62F33}.s[data-part=p2]{--pc:#2347C7}.s[data-part=p3]{--pc:#6E3CC8}.s[data-part=p4]{--pc:#0B7F57}
+:root[data-theme=dark] .s[data-part=prep]{--pc:#9AA8CC}:root[data-theme=dark] .s[data-part=p1]{--pc:#FF7A7D}:root[data-theme=dark] .s[data-part=p2]{--pc:#8FA8FF}:root[data-theme=dark] .s[data-part=p3]{--pc:#B794FF}:root[data-theme=dark] .s[data-part=p4]{--pc:#4CD39B}
+.s:not(.cover):not(.part)::before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;background:var(--pc)}
+.s .tag{color:var(--pc);background:color-mix(in srgb,var(--pc) 12%,transparent)}
+ol.st li{position:relative}
+ol.st li::before{background:var(--pc)}
+ol.st li:not(:last-child)::after{content:"";position:absolute;left:calc(.85em - 1px);top:1.85em;bottom:-.6em;width:2px;background:color-mix(in srgb,var(--pc) 28%,transparent)}
+.coach{border-left-color:var(--pc)}.coach h3{color:var(--pc)!important}
+.ex{border-color:var(--pc)}.ex h3{color:var(--pc)!important}
+b.k{box-shadow:0 2px 0 rgba(20,26,46,.35);border:1px solid rgba(20,26,46,.18);padding:.02em .4em;border-radius:.35em}
+.part{background:var(--pc)!important}
+.part .agenda{list-style:none;margin:.6em 0 0;padding:0;counter-reset:a;display:grid;grid-template-columns:repeat(auto-fill,minmax(15em,1fr));gap:.4em 1.6em;font-size:.82em;max-width:60em}
+.part .agenda li{counter-increment:a;display:flex;gap:.6em;align-items:baseline;border-top:1px solid rgba(255,255,255,.28);padding-top:.45em}
+.part .agenda li::before{content:counter(a);font-weight:700;color:var(--hi);min-width:1.2em}
+.foot{position:absolute;right:clamp(20px,5.5vw,96px);top:clamp(24px,3.4vw,60px);font-size:13px;color:var(--soft);display:flex;gap:.6em;align-items:center}
+.foot i{width:.7em;height:.7em;border-radius:50%;background:var(--pc);display:inline-block}
+.prog{position:fixed;left:0;right:0;top:0;height:6px;display:flex;gap:3px;z-index:5;background:var(--bg)}
+.prog span{position:relative;background:color-mix(in srgb,var(--c) 22%,transparent);overflow:hidden}
+.prog span i{position:absolute;inset:0 auto 0 0;background:var(--c);transition:width .25s}
+/* 영상 카드 */
+.vcard{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:1em;align-items:center;border:2px solid color-mix(in srgb,var(--pc) 35%,var(--line));border-radius:18px;padding:.55em .8em .55em .55em;font-size:.72em;margin-top:auto;background:var(--bg)}
+.vthumb{position:relative;aspect-ratio:16/9;border:0;border-radius:12px;padding:0;cursor:pointer;overflow:hidden;background:#1B1F2B}
+.vthumb .vt{position:absolute;inset:0;width:auto;border-radius:0}
+.vthumb .vt::after{display:none}
+.vplay{position:absolute;left:.6em;bottom:.6em;background:var(--rec);color:#fff;font-weight:700;padding:.3em .75em .3em .6em;border-radius:99px;display:inline-flex;gap:.4em;align-items:center}
+.vplay::before{content:"";border-left:.6em solid #fff;border-top:.36em solid transparent;border-bottom:.36em solid transparent}
+.vthumb:focus-visible,.seg:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.vinfo h3{font-size:1.1em}.vch{color:var(--soft);font-size:.85em;margin-bottom:.4em}
+.segs{display:flex;flex-wrap:wrap;gap:.4em;align-items:center}
+.seg{min-height:40px;display:inline-flex;gap:.45em;align-items:center;padding:.25em .8em;border-radius:99px;border:1.5px solid color-mix(in srgb,var(--pc) 40%,var(--line));background:color-mix(in srgb,var(--pc) 7%,var(--bg));color:var(--ink);font:inherit;cursor:pointer}
+.seg b{color:var(--pc);font-variant-numeric:tabular-nums}
+.seg:hover{border-color:var(--pc)}
+.vtip{margin-top:.5em;color:var(--ink);font-size:.95em;border-left:3px solid var(--hi);padding-left:.6em}
+@media(max-width:760px){.vcard{grid-template-columns:minmax(0,1fr)}.foot{position:static;margin-top:.6em}}
+@media print{.vcard,.prog,.foot{display:none}}
 .note{font-size:.72em;color:var(--soft);text-align:center;margin-top:.5em}
 /* 3컷 그림 */
 .shot{display:flex;flex-direction:column;gap:.5em;align-items:center;text-align:center}
@@ -133,7 +171,7 @@ th{font-weight:700;background:var(--panel)}
 .rule svg{width:3.2em;height:3.2em}
 /* nav */
 .nav{position:fixed;right:clamp(12px,2vw,28px);bottom:clamp(12px,2vw,24px);display:flex;gap:.5em;align-items:center;font-size:15px;z-index:9}
-.nav button{width:48px;height:48px;border-radius:50%;border:0;background:var(--blue);color:#fff;font:700 20px/1 inherit;cursor:pointer}
+.nav button{width:48px;height:48px;border-radius:50%;border:0;box-shadow:0 0 0 2px #fff;background:var(--blue);color:#fff;font:700 20px/1 inherit;cursor:pointer}
 .nav button:focus-visible,.chk label:focus-within{outline:3px solid var(--hi);outline-offset:2px}
 .nav output{background:var(--panel);padding:.45em .8em;border-radius:99px;font-variant-numeric:tabular-nums;color:var(--ink)}
 .bar{position:fixed;left:0;top:0;height:5px;background:var(--hi);transition:width .25s;z-index:5}
@@ -150,7 +188,7 @@ th{font-weight:700;background:var(--panel)}
 </style>
 </head>
 <body>
-<div class="bar" id="bar"></div>
+<div class="prog" id="prog" aria-hidden="true"></div>
 <main class="deck" id="deck">
 
 <section class="s cover">
@@ -260,7 +298,10 @@ th{font-weight:700;background:var(--panel)}
  </div>
  <p class="small">메뉴 위치는 휴대폰 기종·버전마다 조금 다를 수 있어요. 못 찾으면 넘어가도 촬영에는 문제없습니다.</p>
  <div class="key"><h3>꼭 기억할 것</h3><ul><li>FHD(1080p) 30이면 충분. 4K·60은 용량만 커지고 편집이 느려져요</li><li>격자선은 <b>수평 맞추는 자</b>. 가로선에 바닥·책상 선을 맞추기</li><li>한 번 바꾸면 계속 유지돼요. 매번 할 필요 없어요</li></ul></div>
- <div class="vids"><span class="vl">예시 영상</span><button class="vb" data-id="p33DteU7nFg" data-t="129" data-n="카메라 설정 화면" data-p="화질 설정 메뉴가 어디 있는지"><span class="vt"></span><span><b>카메라 설정 화면</b><small>2:09부터 · 비됴클래스</small></span></button><span class="vp">볼 곳: 화질 설정 메뉴가 어디 있는지</span></div>
+ <div class="vcard">
+  <button class="vthumb vb" data-id="p33DteU7nFg" data-t="129" data-n="캡컷 모바일 완벽 강좌" aria-label="캡컷 모바일 완벽 강좌 영상 보기"><span class="vt"></span><span class="vplay">영상 보기</span></button>
+  <div class="vinfo"><h3>캡컷 모바일 완벽 강좌</h3><p class="vch">비됴클래스 · 유튜브</p><div class="segs"><span class="vl">구간 바로가기</span><button class="seg vb" data-id="p33DteU7nFg" data-t="129" data-n="캡컷 모바일 완벽 강좌 · 카메라 설정 시작"><b>2:09</b>카메라 설정 시작</button><button class="seg vb" data-id="p33DteU7nFg" data-t="139" data-n="캡컷 모바일 완벽 강좌 · HDR 끄기"><b>2:19</b>HDR 끄기</button><button class="seg vb" data-id="p33DteU7nFg" data-t="199" data-n="캡컷 모바일 완벽 강좌 · 해상도·프레임"><b>3:19</b>해상도·프레임</button><button class="seg vb" data-id="p33DteU7nFg" data-t="229" data-n="캡컷 모바일 완벽 강좌 · 화면 비율"><b>3:49</b>화면 비율</button></div><p class="vtip">영상에서는 HDR 끄기도 함께 다뤄요. 오늘 실습에서는 선택 사항이에요.</p></div>
+ </div>
 </section>
 
 <section class="s">
@@ -293,6 +334,10 @@ th{font-weight:700;background:var(--panel)}
   <li><span>카메라 앱 → 아래쪽 글자를 밀어 <b class="k">동영상</b>(아이폰은 비디오)으로 바꾸기</span></li>
   <li><span>빨간 버튼 → 1초 기다렸다 시작 → 다 찍고 1초 뒤 멈추기. 세 컷 모두 반복</span></li>
  </ol>
+ <div class="vcard">
+  <button class="vthumb vb" data-id="p33DteU7nFg" data-t="281" data-n="캡컷 모바일 완벽 강좌" aria-label="캡컷 모바일 완벽 강좌 영상 보기"><span class="vt"></span><span class="vplay">영상 보기</span></button>
+  <div class="vinfo"><h3>캡컷 모바일 완벽 강좌</h3><p class="vch">비됴클래스 · 유튜브</p><div class="segs"><span class="vl">구간 바로가기</span><button class="seg vb" data-id="p33DteU7nFg" data-t="281" data-n="캡컷 모바일 완벽 강좌 · 촬영 시작"><b>4:41</b>촬영 시작</button><button class="seg vb" data-id="p33DteU7nFg" data-t="290" data-n="캡컷 모바일 완벽 강좌 · 멀리서 찍기"><b>4:50</b>멀리서 찍기</button><button class="seg vb" data-id="p33DteU7nFg" data-t="353" data-n="캡컷 모바일 완벽 강좌 · 찍을 때 생각할 점"><b>5:53</b>찍을 때 생각할 점</button><button class="seg vb" data-id="p33DteU7nFg" data-t="401" data-n="캡컷 모바일 완벽 강좌 · 소리 녹음"><b>6:41</b>소리 녹음</button></div><p class="vtip">오늘 3컷 중 '멀리' 컷이 영상의 '멀리서 찍기' 구간과 같아요.</p></div>
+ </div>
 </section>
 
 <section class="s">
@@ -330,7 +375,10 @@ th{font-weight:700;background:var(--panel)}
  <p class="yt">참고 영상: <a href="https://www.youtube.com/watch?v=WGFJ44TEnIU">스마트폰으로 촬영 잘하는 방법 5가지</a> · <a href="https://www.youtube.com/watch?v=mW2IbfzxyFE&t=67s">스마트폰 동영상을 멋지게 촬영 편집하는 10가지 꿀팁 (1:07 노출 고정)</a> · <a href="https://www.youtube.com/watch?v=xfrKs-Tf680&t=99s">장비 없어도 예쁘게 찍는 초간단 꿀팁 (1:39 조명)</a></p>
  <p class="small">일부 영상은 가로(16:9) 촬영을 권하는데, 그건 일반 유튜브 영상 기준이에요. 쇼츠는 세로로 찍어요.</p>
  <div class="key"><h3>꼭 기억할 것</h3><ul><li>창문을 등지면 얼굴이 검게 나와요. 사람을 돌려 세우기만 해도 해결</li><li>화면을 꾹 누르면 밝기·초점이 고정돼 사람이 움직여도 화면이 깜빡이지 않아요</li><li>걸으며 찍기는 어려우니 오늘은 서서 찍기만 해도 충분</li></ul></div>
- <div class="vids"><span class="vl">예시 영상</span><button class="vb" data-id="xfrKs-Tf680" data-t="99" data-n="빛으로 밝게 찍기" data-p="빛 방향에 따라 얼굴 밝기가 달라지는 모습"><span class="vt"></span><span><b>빛으로 밝게 찍기</b><small>1:39부터 · 비됴클래스</small></span></button><span class="vp">볼 곳: 빛 방향에 따라 얼굴 밝기가 달라지는 모습</span></div>
+ <div class="vcard">
+  <button class="vthumb vb" data-id="xfrKs-Tf680" data-t="99" data-n="장비 없어도 예쁘게 찍는 꿀팁" aria-label="장비 없어도 예쁘게 찍는 꿀팁 영상 보기"><span class="vt"></span><span class="vplay">영상 보기</span></button>
+  <div class="vinfo"><h3>장비 없어도 예쁘게 찍는 꿀팁</h3><p class="vch">비됴클래스 · 유튜브</p><div class="segs"><span class="vl">구간 바로가기</span><button class="seg vb" data-id="xfrKs-Tf680" data-t="99" data-n="장비 없어도 예쁘게 찍는 꿀팁 · 조명으로 밝게"><b>1:39</b>조명으로 밝게</button><button class="seg vb" data-id="xfrKs-Tf680" data-t="145" data-n="장비 없어도 예쁘게 찍는 꿀팁 · 조명 바르게 두기"><b>2:25</b>조명 바르게 두기</button><button class="seg vb" data-id="xfrKs-Tf680" data-t="216" data-n="장비 없어도 예쁘게 찍는 꿀팁 · 반사로 밝히기"><b>3:36</b>반사로 밝히기</button></div><p class="vtip">반사는 흰 벽이나 흰 종이에 빛을 튕겨 얼굴을 밝히는 방법이에요. 따로 장비가 없어도 돼요.</p></div>
+ </div>
 </section>
 
 <section class="s part">
@@ -417,7 +465,10 @@ th{font-weight:700;background:var(--panel)}
   </div>
  </div>
  <div class="key"><h3>꼭 기억할 것</h3><ul><li>바쁠 때 가장 빠른 방법: 영상만 넣으면 음악·전환이 자동</li><li>다만 순서와 글자를 마음대로 바꾸기 어려워요. 그래서 직접 편집도 배웁니다</li><li>유료 표시 없는 템플릿 고르기</li></ul></div>
- <div class="vids"><span class="vl">예시 영상</span><button class="vb" data-id="SSN_m_aVi8M" data-t="0" data-n="템플릿으로 쇼츠 만들기" data-p="영상만 넣으면 완성되는 흐름"><span class="vt"></span><span><b>템플릿으로 쇼츠 만들기</b><small>처음부터 · 쉬운 디지털</small></span></button><span class="vp">볼 곳: 영상만 넣으면 완성되는 흐름</span></div>
+ <div class="vcard">
+  <button class="vthumb vb" data-id="SSN_m_aVi8M" data-t="0" data-n="1분 안에 쇼츠 여러 개 만들기" aria-label="1분 안에 쇼츠 여러 개 만들기 영상 보기"><span class="vt"></span><span class="vplay">영상 보기</span></button>
+  <div class="vinfo"><h3>1분 안에 쇼츠 여러 개 만들기</h3><p class="vch">쉬운 디지털 · 유튜브</p><div class="segs"><span class="vl">구간 바로가기</span><button class="seg vb" data-id="SSN_m_aVi8M" data-t="0" data-n="1분 안에 쇼츠 여러 개 만들기 · 처음부터"><b>▶</b>처음부터</button></div><p class="vtip">영상은 템플릿으로 쇼츠·릴스를 빠르게 만드는 흐름이에요. 순서는 왼쪽 1~6단계와 같아요.</p></div>
+ </div>
 </section>
 
 <section class="s">
@@ -475,7 +526,10 @@ th{font-weight:700;background:var(--panel)}
    </tbody></table><p><b>완성 길이 약 18초</b></p></div>
  </div>
  <div class="key"><h3>꼭 기억할 것</h3><ul><li>앞뒤 1초만 잘라도 영상이 훨씬 깔끔해 보여요</li><li>쇼츠는 한 장면 3~5초가 지루하지 않은 길이</li><li>잘못 잘랐으면 되돌리기. 원본 영상은 사진첩에 그대로 있어요</li></ul></div>
- <div class="vids"><span class="vl">예시 영상</span><button class="vb" data-id="p33DteU7nFg" data-t="648" data-n="컷 편집(자르기)" data-p="세로선 맞추기 → 분할 → 삭제 반복"><span class="vt"></span><span><b>컷 편집(자르기)</b><small>10:48부터 · 비됴클래스</small></span></button><span class="vp">볼 곳: 세로선 맞추기 → 분할 → 삭제 반복</span></div>
+ <div class="vcard">
+  <button class="vthumb vb" data-id="p33DteU7nFg" data-t="633" data-n="캡컷 모바일 완벽 강좌" aria-label="캡컷 모바일 완벽 강좌 영상 보기"><span class="vt"></span><span class="vplay">영상 보기</span></button>
+  <div class="vinfo"><h3>캡컷 모바일 완벽 강좌</h3><p class="vch">비됴클래스 · 유튜브</p><div class="segs"><span class="vl">구간 바로가기</span><button class="seg vb" data-id="p33DteU7nFg" data-t="633" data-n="캡컷 모바일 완벽 강좌 · 영상 불러오기"><b>10:33</b>영상 불러오기</button><button class="seg vb" data-id="p33DteU7nFg" data-t="648" data-n="캡컷 모바일 완벽 강좌 · 컷 편집"><b>10:48</b>컷 편집</button><button class="seg vb" data-id="p33DteU7nFg" data-t="1854" data-n="캡컷 모바일 완벽 강좌 · 편집할 때 주의할 점"><b>30:54</b>편집할 때 주의할 점</button></div><p class="vtip">'컷 편집' 구간이 왼쪽 1~4단계(세로선 → 분할 → 삭제)와 같은 내용이에요.</p></div>
+ </div>
 </section>
 
 <section class="s part">
@@ -499,6 +553,10 @@ th{font-weight:700;background:var(--panel)}
    </ol>
   </div>
   <div class="card"><h3>잘 읽히는 제목 요령</h3><p>한 줄에 10글자 안팎</p><p>휴대폰 아래쪽은 버튼에 가려지니 <b>위쪽</b>에</p><p>밝은 화면엔 어두운 글자, 어두운 화면엔 흰 글자</p></div>
+ </div>
+ <div class="vcard">
+  <button class="vthumb vb" data-id="p33DteU7nFg" data-t="1415" data-n="캡컷 모바일 완벽 강좌" aria-label="캡컷 모바일 완벽 강좌 영상 보기"><span class="vt"></span><span class="vplay">영상 보기</span></button>
+  <div class="vinfo"><h3>캡컷 모바일 완벽 강좌</h3><p class="vch">비됴클래스 · 유튜브</p><div class="segs"><span class="vl">구간 바로가기</span><button class="seg vb" data-id="p33DteU7nFg" data-t="1415" data-n="캡컷 모바일 완벽 강좌 · 글자·자막 쓰기"><b>23:35</b>글자·자막 쓰기</button></div><p class="vtip">글자 넣기, 글꼴·크기 바꾸기를 한 번에 보여 줘요.</p></div>
  </div>
 </section>
 
@@ -526,7 +584,10 @@ th{font-weight:700;background:var(--panel)}
    <p class="small">직접 쓰는 자막 예시: 멀리 컷 "○○연합회 교육장", 가까이 컷 "스마트폰 하나로 영상 편집 도전"</p></div>
  </div>
  <div class="key"><h3>꼭 기억할 것</h3><ul><li>소리를 끄고 보는 사람이 많아서 자막이 있어야 내용이 전달돼요</li><li>자동 캡션은 이름·지명·기관명을 자주 틀려요. 꼭 한 번 읽어 보기</li><li>자막 모양을 먼저 하나 정하면 나머지도 똑같이 맞춰져요</li></ul></div>
- <div class="vids"><span class="vl">예시 영상</span><button class="vb" data-id="wTWU0xg16do" data-t="0" data-n="자동 캡션 넣기" data-p="텍스트 → 자동 캡션 → 한국어 순서"><span class="vt"></span><span><b>자동 캡션 넣기</b><small>처음부터 · 무궁화쌤</small></span></button><span class="vp">볼 곳: 텍스트 → 자동 캡션 → 한국어 순서</span></div>
+ <div class="vcard">
+  <button class="vthumb vb" data-id="wTWU0xg16do" data-t="0" data-n="동영상에 자동 자막 넣는 방법" aria-label="동영상에 자동 자막 넣는 방법 영상 보기"><span class="vt"></span><span class="vplay">영상 보기</span></button>
+  <div class="vinfo"><h3>동영상에 자동 자막 넣는 방법</h3><p class="vch">무궁화쌤 · 유튜브</p><div class="segs"><span class="vl">구간 바로가기</span><button class="seg vb" data-id="wTWU0xg16do" data-t="0" data-n="동영상에 자동 자막 넣는 방법 · 처음부터"><b>▶</b>처음부터</button></div><p class="vtip">영상 순서: 캡컷 열기 → 말소리 있는 영상 불러오기 → T(텍스트) → 자동 캡션 → 언어 한국어. 왼쪽 1~3단계와 같아요.</p></div>
+ </div>
 </section>
 
 <section class="s">
@@ -543,7 +604,10 @@ th{font-weight:700;background:var(--panel)}
  </table>
  <p class="small">왕관·다이아몬드 표시가 있는 효과는 유료예요. 쓰면 저장이 막힐 수 있어요.</p>
  <div class="key"><h3>꼭 기억할 것</h3><ul><li>효과는 적을수록 깔끔. 전환은 한 영상에 1~2개면 충분</li><li>오늘은 선택. 기본 완성이 먼저입니다</li></ul></div>
- <div class="vids"><span class="vl">예시 영상</span><button class="vb" data-id="p33DteU7nFg" data-t="1923" data-n="화면 전환" data-p="조각 사이 흰 네모를 눌러 고르는 모습"><span class="vt"></span><span><b>화면 전환</b><small>32:03부터 · 비됴클래스</small></span></button><span class="vp">볼 곳: 조각 사이 흰 네모를 눌러 고르는 모습</span></div>
+ <div class="vcard">
+  <button class="vthumb vb" data-id="p33DteU7nFg" data-t="1923" data-n="캡컷 모바일 완벽 강좌" aria-label="캡컷 모바일 완벽 강좌 영상 보기"><span class="vt"></span><span class="vplay">영상 보기</span></button>
+  <div class="vinfo"><h3>캡컷 모바일 완벽 강좌</h3><p class="vch">비됴클래스 · 유튜브</p><div class="segs"><span class="vl">구간 바로가기</span><button class="seg vb" data-id="p33DteU7nFg" data-t="1923" data-n="캡컷 모바일 완벽 강좌 · 화면 전환"><b>32:03</b>화면 전환</button><button class="seg vb" data-id="p33DteU7nFg" data-t="2062" data-n="캡컷 모바일 완벽 강좌 · 애니메이션"><b>34:22</b>애니메이션</button><button class="seg vb" data-id="p33DteU7nFg" data-t="2142" data-n="캡컷 모바일 완벽 강좌 · 인물·색 보정"><b>35:42</b>인물·색 보정</button></div><p class="vtip">표의 화면 전환·애니메이션·조정(색 보정)을 차례로 보여 줘요.</p></div>
+ </div>
 </section>
 
 <section class="s">
@@ -568,7 +632,10 @@ th{font-weight:700;background:var(--panel)}
    <p class="small">말소리 없는 영상이면 모든 영상 클립 음소거 후 음악 볼륨 그대로</p></div>
  </div>
  <div class="key"><h3>꼭 기억할 것</h3><ul><li>말소리가 있으면 음악은 작게(20~30). 말이 안 들리면 실패</li><li>말소리 없는 영상은 원래 소리 끄고 음악만</li><li>기관 계정에 공개할 땐 음악 저작권 확인</li></ul></div>
- <div class="vids"><span class="vl">예시 영상</span><button class="vb" data-id="p33DteU7nFg" data-t="2393" data-n="배경음악 넣기" data-p="음악 고르기와 소리 크기 조절"><span class="vt"></span><span><b>배경음악 넣기</b><small>39:53부터 · 비됴클래스</small></span></button><span class="vp">볼 곳: 음악 고르기와 소리 크기 조절</span></div>
+ <div class="vcard">
+  <button class="vthumb vb" data-id="p33DteU7nFg" data-t="2343" data-n="캡컷 모바일 완벽 강좌" aria-label="캡컷 모바일 완벽 강좌 영상 보기"><span class="vt"></span><span class="vplay">영상 보기</span></button>
+  <div class="vinfo"><h3>캡컷 모바일 완벽 강좌</h3><p class="vch">비됴클래스 · 유튜브</p><div class="segs"><span class="vl">구간 바로가기</span><button class="seg vb" data-id="p33DteU7nFg" data-t="2343" data-n="캡컷 모바일 완벽 강좌 · 오디오 효과"><b>39:03</b>오디오 효과</button><button class="seg vb" data-id="p33DteU7nFg" data-t="2393" data-n="캡컷 모바일 완벽 강좌 · 효과음·배경음악"><b>39:53</b>효과음·배경음악</button></div><p class="vtip">'효과음·배경음악' 구간이 왼쪽 1~3단계(음악 고르고 넣기)와 같아요.</p></div>
+ </div>
 </section>
 
 <section class="s">
@@ -588,7 +655,10 @@ th{font-weight:700;background:var(--panel)}
    <p>전체 시간 약 <b>00:18</b></p><p>첫 화면에 제목 보임</p><p>사람 컷에 자막 보임</p><p>맨 끝 엔딩 조각 없음</p><p>화질 <b>720p · 30fps</b></p></div>
  </div>
  <div class="key"><h3>꼭 기억할 것</h3><ul><li>저장 중에 화면을 끄거나 다른 앱으로 가면 멈출 수 있어요</li><li>저장 후 사진첩에서 꼭 다시 재생해 보기</li></ul></div>
- <div class="vids"><span class="vl">예시 영상</span><button class="vb" data-id="p8qlKPl50Cw" data-t="0" data-n="캡컷 저장하기" data-p="저장 전에 확인하는 설정"><span class="vt"></span><span><b>캡컷 저장하기</b><small>처음부터 · 무궁화쌤</small></span></button><span class="vp">볼 곳: 저장 전에 확인하는 설정</span></div>
+ <div class="vcard">
+  <button class="vthumb vb" data-id="p8qlKPl50Cw" data-t="0" data-n="캡컷 폰 업로드 가이드" aria-label="캡컷 폰 업로드 가이드 영상 보기"><span class="vt"></span><span class="vplay">영상 보기</span></button>
+  <div class="vinfo"><h3>캡컷 폰 업로드 가이드</h3><p class="vch">무궁화쌤 · 유튜브</p><div class="segs"><span class="vl">구간 바로가기</span><button class="seg vb" data-id="p8qlKPl50Cw" data-t="0" data-n="캡컷 폰 업로드 가이드 · 처음부터"><b>▶</b>처음부터</button></div><p class="vtip">영상은 캡컷에서 저장할 때의 설정과, 원하는 썸네일로 올리는 방법까지 이어서 보여 줘요.</p></div>
+ </div>
 </section>
 
 <section class="s">
@@ -651,7 +721,10 @@ th{font-weight:700;background:var(--panel)}
  </div>
  <div class="coach"><h3>강사 확인</h3><ul><li>세로 영상이면 자동으로 쇼츠가 됨 (3분까지)</li><li>채널이 없다는 창이 뜨면 "채널 만들기"로 이름만 정하고 진행</li><li>실제 공개는 기관 내부 확인 후에</li><li>로그인 안 된 분은 카카오톡 "나와의 채팅"으로 대체</li></ul></div>
  <div class="key"><h3>꼭 기억할 것</h3><ul><li>연습은 비공개 → 기관 내부 확인 → 공개 순서</li><li>제목에 기관명·행사명을 넣어야 검색에 걸려요</li><li>설명 예시는 복사 버튼으로 복사해 고쳐 쓰기</li></ul></div>
- <div class="vids"><span class="vl">예시 영상</span><button class="vb" data-id="WBm7wc_TFoE" data-t="0" data-n="유튜브 앱으로 쇼츠 올리기" data-p="업로드 화면 순서, 제목·해시태그 넣는 곳"><span class="vt"></span><span><b>유튜브 앱으로 쇼츠 올리기</b><small>처음부터 · 차근차근 IT</small></span></button><span class="vp">볼 곳: 업로드 화면 순서, 제목·해시태그 넣는 곳</span></div>
+ <div class="vcard">
+  <button class="vthumb vb" data-id="WBm7wc_TFoE" data-t="0" data-n="초간단 유튜브 쇼츠 업로드" aria-label="초간단 유튜브 쇼츠 업로드 영상 보기"><span class="vt"></span><span class="vplay">영상 보기</span></button>
+  <div class="vinfo"><h3>초간단 유튜브 쇼츠 업로드</h3><p class="vch">차근차근 IT · 유튜브</p><div class="segs"><span class="vl">구간 바로가기</span><button class="seg vb" data-id="WBm7wc_TFoE" data-t="0" data-n="초간단 유튜브 쇼츠 업로드 · 처음부터"><b>▶</b>처음부터</button></div><p class="vtip">영상에서 다루는 것: 유튜브 앱으로 쇼츠 올리기, 썸네일 등록, 간단 편집, 해시태그 넣기.</p></div>
+ </div>
 </section>
 
 <section class="s">
@@ -768,7 +841,7 @@ th{font-weight:700;background:var(--panel)}
 </div>
 <script>
 {
- const deck=document.getElementById('deck'),slides=[...deck.children],pg=document.getElementById('pg'),bar=document.getElementById('bar');
+ const deck=document.getElementById('deck'),slides=[...deck.children],pg=document.getElementById('pg');
  // 폰 목업 그리기
  for(const el of document.querySelectorAll('.cc')){
   const tools=(el.dataset.tools||'오디오,텍스트,효과,필터,비율').split(','),hi=el.dataset.hi||'';
@@ -780,11 +853,13 @@ th{font-weight:700;background:var(--panel)}
  }
  const inl=/github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
  const vm=document.getElementById('vm'),vf=document.getElementById('vframe');
+ const fmtT=t=>Math.floor(t/60)+':'+String(t%60).padStart(2,'0');
  for(const b of document.querySelectorAll('.vb')){
-  if(inl)b.querySelector('.vt').style.backgroundImage='url(https://i.ytimg.com/vi/'+b.dataset.id+'/mqdefault.jpg)';
+  const vt=b.querySelector('.vt');
+  if(inl&&vt)vt.style.backgroundImage='url(https://i.ytimg.com/vi/'+b.dataset.id+'/mqdefault.jpg)';
   b.addEventListener('click',()=>{
    const id=b.dataset.id,t=+b.dataset.t,url='https://www.youtube.com/watch?v='+id+(t?'&t='+t+'s':'');
-   document.getElementById('vtitle').textContent=b.dataset.n+' · '+b.querySelector('small').textContent+(b.dataset.p?' — 볼 곳: '+b.dataset.p:'');
+   document.getElementById('vtitle').textContent=b.dataset.n+(t?' · '+fmtT(t)+'부터':'')+(b.dataset.p?' — 볼 곳: '+b.dataset.p:'');
    document.getElementById('vlink').href=url;
    vf.innerHTML='';
    if(inl){const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0&playsinline=1'+(t?'&start='+t:'');f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.title=b.dataset.n;vf.appendChild(f)}
@@ -796,9 +871,17 @@ th{font-weight:700;background:var(--panel)}
  document.getElementById('vx').onclick=closeV;
  vm.addEventListener('click',e=>{if(e.target===vm)closeV()});
  for(const b of document.querySelectorAll('.cp')){b.addEventListener('click',async()=>{const t=document.getElementById(b.dataset.copy).textContent;try{await navigator.clipboard.writeText(t);b.textContent='복사했어요'}catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById(b.dataset.copy));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);b.textContent='선택됨: 길게 눌러 복사'}setTimeout(()=>b.textContent='복사하기',2500)})}
+ const PN={prep:['시작 준비','14:00–14:10','#4A5A80'],p1:['1교시 쉽게 찍기','14:10–14:50','#D62F33'],p2:['2교시 캡컷 기초','15:00–15:50','#2347C7'],p3:['3교시 쇼츠 완성','16:00–16:40','#6E3CC8'],p4:['4교시 썸네일·올리기','16:40–17:00','#0B7F57']};
+ {let cur='prep';const groups={};
+  slides.forEach(x=>{if(x.classList.contains('part')){const n=x.querySelector('.no').textContent.trim();cur='p'+n[0]}x.dataset.part=cur;(groups[cur]=groups[cur]||[]).push(x)});
+  slides.forEach(x=>{if(x.classList.contains('cover')||x.classList.contains('part'))return;const f=document.createElement('div');f.className='foot';const d=PN[x.dataset.part];f.innerHTML='<i></i>';f.append(d[0]+' · '+d[1]);x.appendChild(f)});
+  for(const x of document.querySelectorAll('.s.part')){const ol=document.createElement('ol');ol.className='agenda';for(const y of groups[x.dataset.part])if(y!==x){const h=y.querySelector('h2');if(h){const li=document.createElement('li');li.textContent=h.textContent;ol.appendChild(li)}}x.appendChild(ol)}
+  const pr=document.getElementById('prog');
+  window.__segs=Object.keys(PN).filter(k=>groups[k]).map(k=>{const sp=document.createElement('span');sp.style.flexGrow=groups[k].length;sp.style.setProperty('--c',PN[k][2]);const i=document.createElement('i');i.style.width='0';sp.appendChild(i);pr.appendChild(sp);return{k,els:groups[k],i}});
+ }
  const cur=()=>Math.round(deck.scrollLeft/deck.clientWidth);
  const go=i=>{i=Math.max(0,Math.min(slides.length-1,i));deck.scrollTo({left:i*deck.clientWidth,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
- const upd=()=>{const i=cur();slides.forEach((x,j)=>x.classList.toggle('cur',j===i));pg.textContent=(i+1)+' / '+slides.length;bar.style.width=((i+1)/slides.length*100)+'%'};
+ const upd=()=>{const i=cur();slides.forEach((x,j)=>x.classList.toggle('cur',j===i));pg.textContent=(i+1)+' / '+slides.length;for(const g of window.__segs){const done=g.els.filter(e=>slides.indexOf(e)<=i).length;g.i.style.width=(done/g.els.length*100)+'%'}};
  deck.addEventListener('scroll',upd,{passive:true});
  document.getElementById('prev').onclick=()=>go(cur()-1);
  document.getElementById('next').onclick=()=>go(cur()+1);
