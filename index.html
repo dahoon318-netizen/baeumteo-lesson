@@ -316,6 +316,57 @@ font-size:.72em;color:var(--soft);text-align:center;margin-top:.5em}
  .nav,.bar{display:none}@page{size:landscape;margin:10mm}
 }
 </style>
+<style>
+/* 어르신 가독성: 차분한 색, 큰 글자, 높은 대비 */
+:root{--ink:light-dark(#0E1322,#F3F5FA);--soft:light-dark(#3D4558,#C3CAD9);--line:light-dark(#D3D8E2,#34405F);--panel:light-dark(#F5F7FA,#18213F);--blue:#3A5694;--hi:#FFEFA6}
+body{font-size:clamp(18px,1.6vw,29px);line-height:1.6;font-weight:500}
+h2{font-size:clamp(30px,3.1vw,54px);font-weight:700;letter-spacing:0}
+h3{font-weight:700}
+.s{gap:clamp(14px,1.6vw,26px)}
+.s[data-part=prep]{--pc:#56627E}.s[data-part=p1]{--pc:#A8494B}.s[data-part=p2]{--pc:#3A5694}.s[data-part=p3]{--pc:#655296}.s[data-part=p4]{--pc:#2E6E57}
+.s:not(.cover):not(.part){border-left-width:6px}
+.s .tag{font-size:.78em;font-weight:700;color:var(--pc);background:color-mix(in srgb,var(--pc) 9%,#fff)}
+/* 표지·교시 시작 장: 꽉 찬 원색 대신 연한 바탕 */
+.cover{background:#EEF2F8!important;color:#0E1322!important}
+.cover .tag{background:#fff!important;color:#3A5694!important;border:1px solid #C9D3E6}
+.cover .meta{opacity:1}.cover .meta dt{opacity:1;color:#3D4558}
+.cover ol.st li::before{background:#3A5694}
+.cover p{opacity:1!important}
+.part{background:color-mix(in srgb,var(--pc) 9%,#fff)!important;color:#0E1322!important;border-left:14px solid var(--pc)!important}
+.part .no{color:var(--pc)!important}
+.part p{opacity:1!important;color:#3D4558}
+.part p b{color:var(--pc)!important}
+.part .agenda li{border-top:1px solid color-mix(in srgb,var(--pc) 30%,#fff)}
+.part .agenda li::before{color:var(--pc)}
+/* 강조는 부드럽게, 깜빡임 없애기 */
+b.k{background:#FFEFA6;color:#0E1322;border:1px solid #D8C46A;box-shadow:none;font-weight:700}
+.hit,.ph-tools span.on,.ph-top span.on{animation:none!important}
+.hit{outline-color:#F2C230}
+.hit::after{background:#F2C230}
+.vl,.rec{color:#A8494B}.rec{background:#A8494B}
+.vplay{background:#A8494B}
+.prog span{background:color-mix(in srgb,var(--c) 14%,#fff)}
+.prog span i{background:color-mix(in srgb,var(--c) 75%,#fff)}
+/* 작은 글씨 키우기 */
+.small,.disc,.sub,.vp,.vch,.note{font-size:max(.85em,16px)!important;color:var(--soft)}
+.foot{font-size:16px;color:#3D4558}
+table{font-size:.92em}
+th{background:#EEF1F6;font-weight:700}
+.coach{font-size:.88em;background:#F5F7FA}
+.key{font-size:.9em;background:#FFF8D6;border:1px solid #EADFA6}
+.ex{border-width:1.5px}
+.card{background:#F5F7FA;border:1px solid #E3E7EE}
+.vcard{font-size:.8em}
+.seg{background:#fff}
+.vtip{font-size:1em}
+.phw figcaption{font-size:.88em}
+ol.st{gap:.75em}
+ol.st li::before{font-size:.95em}
+.chk label{font-size:1em;background:#F5F7FA;border:1px solid #E3E7EE}
+.sched span,.sched time{font-size:1.02em}
+.nav button{background:#3A5694}
+.nav output{font-size:16px}
+</style>
 </head>
 <body>
 <div class="prog" id="prog" aria-hidden="true"></div>
@@ -1146,6 +1197,9 @@ font-size:.72em;color:var(--soft);text-align:center;margin-top:.5em}
   else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(cur()-1)}
   else if(e.key==='Home')go(0);else if(e.key==='End')go(slides.length-1);
  });
+ const fit=()=>{for(const x of slides){x.style.fontSize='';let f=100;while(x.scrollHeight>x.clientHeight+2&&f>80){f-=4;x.style.fontSize=f+'%'}}};
+ fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+ let ft;addEventListener('resize',()=>{clearTimeout(ft);ft=setTimeout(fit,150)});
  addEventListener('resize',()=>go(cur()));
  upd();
 }
