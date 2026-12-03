@@ -117,6 +117,17 @@ th{font-weight:700;background:var(--panel)}
 .vx{width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:#141A2E;font:700 22px/1 inherit;cursor:pointer}
 .vx:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
 @media print{.vids{display:none}}
+.vp{color:var(--soft)}
+.nt{display:none}
+.notes .deck{margin-right:min(440px,36vw)}
+.notes .s.cur .nt{display:block;position:fixed;top:0;right:0;bottom:0;width:min(440px,36vw);background:var(--panel);border-left:6px solid var(--hi);padding:28px 26px 96px;overflow-y:auto;z-index:8;box-shadow:-12px 0 30px -18px rgba(20,26,46,.5);font-size:clamp(16px,1.25vw,21px)}
+.nt h3{font-size:1em;margin-bottom:.6em}
+.nt ul{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:.6em}
+.ntb{position:fixed;left:clamp(12px,2vw,28px);bottom:clamp(12px,2vw,24px);z-index:9;min-height:48px;padding:.4em 1.1em;border-radius:99px;border:2px solid var(--blue);background:var(--bg);color:var(--blue);font:700 15px/1 inherit;cursor:pointer}
+.ntb[aria-pressed=true]{background:var(--hi);border-color:var(--hi);color:#141A2E}
+.ntb:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+@media(max-width:760px){.notes .deck{margin-right:0}.notes .s.cur .nt{width:100%;top:auto;height:55vh;border-left:0;border-top:6px solid var(--hi)}}
+@media print{.nt{display:block!important;position:static!important;width:auto!important;margin-top:12px;border:1px solid #ccc;padding:10px 14px;box-shadow:none}.ntb{display:none}}
 .note{font-size:.72em;color:var(--soft);text-align:center;margin-top:.5em}
 /* 3컷 그림 */
 .shot{display:flex;flex-direction:column;gap:.5em;align-items:center;text-align:center}
@@ -125,7 +136,7 @@ th{font-weight:700;background:var(--panel)}
 /* 약속 3가지 */
 .rule svg{width:3.2em;height:3.2em}
 /* nav */
-.nav{position:fixed;right:clamp(12px,2vw,28px);bottom:clamp(12px,2vw,24px);display:flex;gap:.5em;align-items:center;font-size:15px;z-index:5}
+.nav{position:fixed;right:clamp(12px,2vw,28px);bottom:clamp(12px,2vw,24px);display:flex;gap:.5em;align-items:center;font-size:15px;z-index:9}
 .nav button{width:48px;height:48px;border-radius:50%;border:0;background:var(--blue);color:#fff;font:700 20px/1 inherit;cursor:pointer}
 .nav button:focus-visible,.chk label:focus-within{outline:3px solid var(--hi);outline-offset:2px}
 .nav output{background:var(--panel);padding:.45em .8em;border-radius:99px;font-variant-numeric:tabular-nums;color:var(--ink)}
@@ -169,6 +180,7 @@ th{font-weight:700;background:var(--panel)}
   <div><time>16:00–16:40</time><span>3교시 쇼츠 완성: 제목·자막·음악·저장</span><em>40분</em></div>
   <div><time>16:40–17:00</time><span>4교시 썸네일·올리기·홍보 + 작품 나누기</span><em>20분</em></div>
  </div>
+ <aside class="nt"><h3>강사 노트 · 짚어 줄 핵심</h3><ul><li>오늘 목표는 잘 만드는 게 아니라 <b>끝까지 한 편 완성</b>하는 것</li><li>막히면 바로 손 들기. 보조강사가 갑니다. 옆 사람과 같이 해도 괜찮아요</li><li>배터리가 부족하면 쉬는 시간에 충전기 꽂기</li></ul></aside>
 </section>
 
 <section class="s">
@@ -194,6 +206,7 @@ th{font-weight:700;background:var(--panel)}
    </ul>
   </div>
  </div>
+ <aside class="nt"><h3>강사 노트 · 짚어 줄 핵심</h3><ul><li>영상은 사진보다 용량이 훨씬 커요. 1분에 100MB 안팎이라 저장공간부터 확인</li><li>캡컷이 로그인을 요구해도 안 해도 실습할 수 있어요</li><li>렌즈 지문 하나로 영상 전체가 뿌옇게 나와요. 지금 한 번 닦기</li></ul></aside>
 </section>
 
 <section class="s">
@@ -205,6 +218,7 @@ th{font-weight:700;background:var(--panel)}
   <div class="card"><span class="big">음악 + 저장</span><p>앱 안의 음악을 고르고<br>사진첩에 저장해요.</p></div>
  </div>
  <p class="sub">오늘 주제: <b>"2026 직원 디지털 역량강화 교육 현장"</b>. 교육장 안에서 모두 찍을 수 있어요.</p>
+ <aside class="nt"><h3>강사 노트 · 짚어 줄 핵심</h3><ul><li>쇼츠는 보는 사람이 처음 몇 초 보고 넘길지 정해요. 그래서 <b>첫 화면에 제목</b></li><li>사진 여러 장보다 20초 영상이 현장 분위기를 더 잘 전해요</li><li>오늘 만드는 틀(3컷+제목+음악)을 사무실에서 그대로 반복하면 됩니다</li></ul></aside>
 </section>
 
 <section class="s">
@@ -220,6 +234,7 @@ th{font-weight:700;background:var(--panel)}
   </tbody>
  </table>
  <div class="coach"><h3>강사 확인</h3><ul><li>실습 전에 이 장을 보여 주고 "이 순서대로 찍고 붙입니다"라고 목표 먼저 보여 주기</li><li>○○ 자리는 각자 지회 이름·본인 이름으로</li></ul></div>
+ <aside class="nt"><h3>강사 노트 · 짚어 줄 핵심</h3><ul><li>찍기 전에 무엇을 찍을지 정하면 편집 시간이 확 줄어요</li><li>멀리 → 가까이 → 사람 = <b>어디서 → 무엇을 → 누가</b> 순서. 보는 사람이 상황을 바로 이해해요</li><li>사람 컷 한마디가 영상에 생기를 줘요</li></ul></aside>
 </section>
 
 <section class="s part">
@@ -245,7 +260,8 @@ th{font-weight:700;background:var(--panel)}
   <div class="card"><h3>30fps</h3><p>일반 영상·쇼츠의 표준. 오늘은 30으로</p></div>
  </div>
  <p class="small">메뉴 위치는 휴대폰 기종·버전마다 조금 다를 수 있어요. 못 찾으면 넘어가도 촬영에는 문제없습니다.</p>
- <div class="vids"><span class="vl">예시 영상</span><button class="vb" data-id="p33DteU7nFg" data-t="129" data-n="스마트폰 카메라 설정하기"><span class="vt"></span><span><b>스마트폰 카메라 설정하기</b><small>2:09부터 · 비됴클래스</small></span></button></div>
+ <div class="vids"><span class="vl">예시 영상</span><button class="vb" data-id="p33DteU7nFg" data-t="129" data-n="카메라 설정 화면" data-p="화질 설정 메뉴가 어디 있는지"><span class="vt"></span><span><b>카메라 설정 화면</b><small>2:09부터 · 비됴클래스</small></span></button><span class="vp">볼 곳: 화질 설정 메뉴가 어디 있는지</span></div>
+ <aside class="nt"><h3>강사 노트 · 짚어 줄 핵심</h3><ul><li>FHD(1080p) 30이면 충분. 4K·60은 용량만 커지고 편집이 느려져요</li><li>격자선은 <b>수평 맞추는 자</b>. 가로선에 바닥·책상 선을 맞추기</li><li>한 번 바꾸면 계속 유지돼요. 매번 할 필요 없어요</li></ul></aside>
 </section>
 
 <section class="s">
@@ -263,7 +279,7 @@ th{font-weight:700;background:var(--panel)}
   </div>
  </div>
  <div class="coach"><h3>강사 확인</h3><ul><li>강사가 앞에서 세로로 들고 5초 세는 시범 1회 → 다 같이 한 번 따라 하기</li><li>줌(확대)은 쓰지 않기: 가까이 찍고 싶으면 몸이 다가가기</li><li>앞뒤 1초는 편집 때 잘라 내니 넉넉하게 찍어도 괜찮다고 안내</li></ul></div>
- <div class="vids"><span class="vl">예시 영상</span><button class="vb" data-id="mW2IbfzxyFE" data-t="36" data-n="격자 켜고 수평 맞추기"><span class="vt"></span><span><b>격자 켜고 수평 맞추기</b><small>0:36부터 · 남시언 콘텐츠랩</small></span></button><button class="vb" data-id="WGFJ44TEnIU" data-t="0" data-n="스마트폰 촬영 기본 5가지"><span class="vt"></span><span><b>스마트폰 촬영 기본 5가지</b><small>처음부터 · 민국 피디의 렌즈박스</small></span></button></div>
+ <aside class="nt"><h3>강사 노트 · 짚어 줄 핵심</h3><ul><li>세로로: 보는 사람이 휴대폰을 세워서 봐요</li><li>두 손 + 팔꿈치 붙이기 = 삼각대가 없을 때 가장 쉬운 흔들림 방지</li><li>5초 가만히: 앞뒤를 잘라 낼 여유. 짧게 찍으면 쓸 장면이 없어요</li><li>줌 대신 발로 다가가기</li></ul></aside>
 </section>
 
 <section class="s">
@@ -279,7 +295,7 @@ th{font-weight:700;background:var(--panel)}
   <li><span>카메라 앱 → 아래쪽 글자를 밀어 <b class="k">동영상</b>(아이폰은 비디오)으로 바꾸기</span></li>
   <li><span>빨간 버튼 → 1초 기다렸다 시작 → 다 찍고 1초 뒤 멈추기. 세 컷 모두 반복</span></li>
  </ol>
- <div class="vids"><span class="vl">예시 영상</span><button class="vb" data-id="p33DteU7nFg" data-t="290" data-n="멀리서 찍기"><span class="vt"></span><span><b>멀리서 찍기</b><small>4:50부터 · 비됴클래스</small></span></button><button class="vb" data-id="p33DteU7nFg" data-t="353" data-n="찍을 때 생각할 점"><span class="vt"></span><span><b>찍을 때 생각할 점</b><small>5:53부터 · 비됴클래스</small></span></button></div>
+ <aside class="nt"><h3>강사 노트 · 짚어 줄 핵심</h3><ul><li>사람 컷은 짝끼리 서로 찍어 주기</li><li>말하는 사람은 휴대폰과 1m 안쪽, 또박또박. 멀면 소리가 작아요</li><li>찍히는 사람 얼굴이 창문·조명 쪽을 보게 세우기</li><li>찍는 동안 휴대폰을 움직이지 않기</li></ul></aside>
 </section>
 
 <section class="s">
@@ -303,6 +319,7 @@ th{font-weight:700;background:var(--panel)}
    </ul>
   </div>
  </div>
+ <aside class="nt"><h3>강사 노트 · 짚어 줄 핵심</h3><ul><li>찍은 걸 바로 확인하는 습관이 중요. 현장을 떠나면 다시 찍기 어려워요</li><li>소리까지 꼭 들어 보기</li></ul></aside>
 </section>
 
 <section class="s">
@@ -316,7 +333,8 @@ th{font-weight:700;background:var(--panel)}
  </div>
  <p class="yt">참고 영상: <a href="https://www.youtube.com/watch?v=WGFJ44TEnIU">스마트폰으로 촬영 잘하는 방법 5가지</a> · <a href="https://www.youtube.com/watch?v=mW2IbfzxyFE&t=67s">스마트폰 동영상을 멋지게 촬영 편집하는 10가지 꿀팁 (1:07 노출 고정)</a> · <a href="https://www.youtube.com/watch?v=xfrKs-Tf680&t=99s">장비 없어도 예쁘게 찍는 초간단 꿀팁 (1:39 조명)</a></p>
  <p class="small">일부 영상은 가로(16:9) 촬영을 권하는데, 그건 일반 유튜브 영상 기준이에요. 쇼츠는 세로로 찍어요.</p>
- <div class="vids"><span class="vl">예시 영상</span><button class="vb" data-id="xfrKs-Tf680" data-t="99" data-n="빛으로 밝게 찍기"><span class="vt"></span><span><b>빛으로 밝게 찍기</b><small>1:39부터 · 비됴클래스</small></span></button><button class="vb" data-id="mW2IbfzxyFE" data-t="67" data-n="밝기 고정하기"><span class="vt"></span><span><b>밝기 고정하기</b><small>1:07부터 · 남시언 콘텐츠랩</small></span></button><button class="vb" data-id="mW2IbfzxyFE" data-t="107" data-n="흔들림 없이 걷기"><span class="vt"></span><span><b>흔들림 없이 걷기</b><small>1:47부터 · 남시언 콘텐츠랩</small></span></button></div>
+ <div class="vids"><span class="vl">예시 영상</span><button class="vb" data-id="xfrKs-Tf680" data-t="99" data-n="빛으로 밝게 찍기" data-p="빛 방향에 따라 얼굴 밝기가 달라지는 모습"><span class="vt"></span><span><b>빛으로 밝게 찍기</b><small>1:39부터 · 비됴클래스</small></span></button><span class="vp">볼 곳: 빛 방향에 따라 얼굴 밝기가 달라지는 모습</span></div>
+ <aside class="nt"><h3>강사 노트 · 짚어 줄 핵심</h3><ul><li>창문을 등지면 얼굴이 검게 나와요. 사람을 돌려 세우기만 해도 해결</li><li>화면을 꾹 누르면 밝기·초점이 고정돼 사람이 움직여도 화면이 깜빡이지 않아요</li><li>걸으며 찍기는 어려우니 오늘은 서서 찍기만 해도 충분</li></ul></aside>
 </section>
 
 <section class="s part">
@@ -341,6 +359,7 @@ th{font-weight:700;background:var(--panel)}
   </tbody>
  </table>
  <p class="small">같은 계정으로 로그인하면 휴대폰에서 만든 프로젝트를 PC·웹에서 이어서 편집할 수도 있어요. 메뉴 이름은 버전마다 조금 다를 수 있어요.</p>
+ <aside class="nt"><h3>강사 노트 · 짚어 줄 핵심</h3><ul><li>캡컷은 대부분 기능이 무료. 유료 표시만 피하면 돼요</li><li>휴대폰에서 찍고 바로 편집하고 바로 올리는 게 가장 큰 장점</li><li>긴 영상에 자막 달 땐 PC용 브루(Vrew)가 편해요</li></ul></aside>
 </section>
 
 <section class="s">
@@ -363,7 +382,7 @@ th{font-weight:700;background:var(--panel)}
    <p class="small">'선택한 항목만'을 고르면 나중에 찍은 영상이 캡컷에 안 보여요. 이미 골랐다면 휴대폰 [설정] → 캡컷 → 사진에서 바꿔요.</p>
   </div>
  </div>
- <div class="vids"><span class="vl">예시 영상</span><button class="vb" data-id="nBFrlcDyWis" data-t="0" data-n="영상 끝 캡컷 로고 끄기"><span class="vt"></span><span><b>영상 끝 캡컷 로고 끄기</b><small>처음부터 · Gertrude 거트루드</small></span></button></div>
+ <aside class="nt"><h3>강사 노트 · 짚어 줄 핵심</h3><ul><li>엔딩 끄기는 한 번만 하면 이후 모든 영상에 적용</li><li>사진 접근을 '선택한 항목만'으로 고르면 새로 찍은 영상이 안 보여요. 오늘 가장 흔한 막힘</li></ul></aside>
 </section>
 
 <section class="s">
@@ -375,7 +394,7 @@ th{font-weight:700;background:var(--panel)}
   <div class="card"><h3>저장이 막히면</h3><p>유료 효과를 썼다는 뜻이에요. 그 효과를 지우거나 무료로 바꾸고 다시 저장해요.</p></div>
   <div class="card" style="background:#FFE9E9;color:#141A2E"><h3>무료 체험 주의</h3><p>"7일 무료 체험"을 시작하면 끝난 뒤 자동 결제될 수 있어요. 누르지 마세요.</p></div>
  </div>
- <div class="vids"><span class="vl">예시 영상</span><button class="vb" data-id="p33DteU7nFg" data-t="434" data-n="캡컷 무료·유료 안내"><span class="vt"></span><span><b>캡컷 무료·유료 안내</b><small>7:14부터 · 비됴클래스</small></span></button></div>
+ <aside class="nt"><h3>강사 노트 · 짚어 줄 핵심</h3><ul><li>결제·구독 창이 뜨면 무조건 X</li><li>'무료 체험'은 끝나면 자동 결제로 이어질 수 있어요</li><li>저장이 안 되면 대부분 유료 효과를 쓴 경우</li></ul></aside>
 </section>
 
 <section class="s">
@@ -404,7 +423,8 @@ th{font-weight:700;background:var(--panel)}
    </ul>
   </div>
  </div>
- <div class="vids"><span class="vl">예시 영상</span><button class="vb" data-id="SSN_m_aVi8M" data-t="0" data-n="템플릿으로 쇼츠 만들기"><span class="vt"></span><span><b>템플릿으로 쇼츠 만들기</b><small>처음부터 · 쉬운 디지털</small></span></button></div>
+ <div class="vids"><span class="vl">예시 영상</span><button class="vb" data-id="SSN_m_aVi8M" data-t="0" data-n="템플릿으로 쇼츠 만들기" data-p="영상만 넣으면 완성되는 흐름"><span class="vt"></span><span><b>템플릿으로 쇼츠 만들기</b><small>처음부터 · 쉬운 디지털</small></span></button><span class="vp">볼 곳: 영상만 넣으면 완성되는 흐름</span></div>
+ <aside class="nt"><h3>강사 노트 · 짚어 줄 핵심</h3><ul><li>바쁠 때 가장 빠른 방법: 영상만 넣으면 음악·전환이 자동</li><li>다만 순서와 글자를 마음대로 바꾸기 어려워요. 그래서 직접 편집도 배웁니다</li><li>유료 표시 없는 템플릿 고르기</li></ul></aside>
 </section>
 
 <section class="s">
@@ -421,7 +441,7 @@ th{font-weight:700;background:var(--panel)}
   </tbody>
  </table>
  <p class="sub">손동작: 두 손가락 벌리기 = 타임라인 크게 · 조각 꾹 눌러 끌기 = 순서 바꾸기</p>
- <div class="vids"><span class="vl">예시 영상</span><button class="vb" data-id="p33DteU7nFg" data-t="486" data-n="기본 편집 화면"><span class="vt"></span><span><b>기본 편집 화면</b><small>8:06부터 · 비됴클래스</small></span></button><button class="vb" data-id="i9MHctAH7S8" data-t="0" data-n="캡컷 모바일 12분 정리"><span class="vt"></span><span><b>캡컷 모바일 12분 정리</b><small>처음부터 · 철샘</small></span></button></div>
+ <aside class="nt"><h3>강사 노트 · 짚어 줄 핵심</h3><ul><li>흰 세로선 = <b>가위 위치</b>. 자르기·글자·음악 모두 여기 기준</li><li>조각을 누르면 조각 메뉴, 빈 곳을 누르면 전체 메뉴. 오늘 가장 헷갈리는 부분</li><li>잘못 눌렀으면 되돌리기 화살표. 겁내지 말고 눌러 보세요</li></ul></aside>
 </section>
 
 <section class="s">
@@ -440,7 +460,7 @@ th{font-weight:700;background:var(--panel)}
   </div>
   <div class="ex"><h3>이렇게 되면 성공</h3><p>타임라인에 조각 3개가 <b>멀리 → 가까이 → 사람</b> 순서</p><p>미리보기가 세로로 꽉 참</p><p>전체 시간 약 <b>00:24</b> (6초 + 6초 + 12초)</p></div>
  </div>
- <div class="vids"><span class="vl">예시 영상</span><button class="vb" data-id="p33DteU7nFg" data-t="633" data-n="영상 불러오기"><span class="vt"></span><span><b>영상 불러오기</b><small>10:33부터 · 비됴클래스</small></span></button></div>
+ <aside class="nt"><h3>강사 노트 · 짚어 줄 핵심</h3><ul><li>누르는 순서가 곧 영상 순서</li><li>비율 9:16은 쇼츠·릴스 공통. 한 번 맞추면 끝</li></ul></aside>
 </section>
 
 <section class="s">
@@ -463,7 +483,8 @@ th{font-weight:700;background:var(--panel)}
    <tr><td>사람 12초</td><td>말 시작 전 1초, 말 끝난 뒤 1초</td><td>10초</td></tr>
    </tbody></table><p><b>완성 길이 약 18초</b></p></div>
  </div>
- <div class="vids"><span class="vl">예시 영상</span><button class="vb" data-id="p33DteU7nFg" data-t="648" data-n="컷 편집(자르기)"><span class="vt"></span><span><b>컷 편집(자르기)</b><small>10:48부터 · 비됴클래스</small></span></button></div>
+ <div class="vids"><span class="vl">예시 영상</span><button class="vb" data-id="p33DteU7nFg" data-t="648" data-n="컷 편집(자르기)" data-p="세로선 맞추기 → 분할 → 삭제 반복"><span class="vt"></span><span><b>컷 편집(자르기)</b><small>10:48부터 · 비됴클래스</small></span></button><span class="vp">볼 곳: 세로선 맞추기 → 분할 → 삭제 반복</span></div>
+ <aside class="nt"><h3>강사 노트 · 짚어 줄 핵심</h3><ul><li>앞뒤 1초만 잘라도 영상이 훨씬 깔끔해 보여요</li><li>쇼츠는 한 장면 3~5초가 지루하지 않은 길이</li><li>잘못 잘랐으면 되돌리기. 원본 영상은 사진첩에 그대로 있어요</li></ul></aside>
 </section>
 
 <section class="s part">
@@ -488,7 +509,7 @@ th{font-weight:700;background:var(--panel)}
   </div>
   <div class="card"><h3>잘 읽히는 제목 요령</h3><p>한 줄에 10글자 안팎</p><p>휴대폰 아래쪽은 버튼에 가려지니 <b>위쪽</b>에</p><p>밝은 화면엔 어두운 글자, 어두운 화면엔 흰 글자</p></div>
  </div>
- <div class="vids"><span class="vl">예시 영상</span><button class="vb" data-id="p33DteU7nFg" data-t="1415" data-n="글자·자막 쓰기"><span class="vt"></span><span><b>글자·자막 쓰기</b><small>23:35부터 · 비됴클래스</small></span></button></div>
+ <aside class="nt"><h3>강사 노트 · 짚어 줄 핵심</h3><ul><li>첫 화면만 보고 무슨 영상인지 알 수 있어야 해요</li><li>글자는 크게, <b>위쪽</b>에. 아래쪽은 유튜브 버튼·설명에 가려져요</li><li>한 줄 10글자 안팎</li></ul></aside>
 </section>
 
 <section class="s">
@@ -514,7 +535,8 @@ th{font-weight:700;background:var(--panel)}
    <p class="small">이렇게 고쳐요</p><div class="say">오늘 쇼츠 처음 만들어 봐요!</div>
    <p class="small">직접 쓰는 자막 예시: 멀리 컷 "○○연합회 교육장", 가까이 컷 "스마트폰 하나로 영상 편집 도전"</p></div>
  </div>
- <div class="vids"><span class="vl">예시 영상</span><button class="vb" data-id="wTWU0xg16do" data-t="0" data-n="자동 캡션 넣기"><span class="vt"></span><span><b>자동 캡션 넣기</b><small>처음부터 · 무궁화쌤</small></span></button><button class="vb" data-id="LK5VFOPpj94" data-t="0" data-n="자동 캡션 주의할 점"><span class="vt"></span><span><b>자동 캡션 주의할 점</b><small>처음부터 · 쉬운 디지털</small></span></button></div>
+ <div class="vids"><span class="vl">예시 영상</span><button class="vb" data-id="wTWU0xg16do" data-t="0" data-n="자동 캡션 넣기" data-p="텍스트 → 자동 캡션 → 한국어 순서"><span class="vt"></span><span><b>자동 캡션 넣기</b><small>처음부터 · 무궁화쌤</small></span></button><span class="vp">볼 곳: 텍스트 → 자동 캡션 → 한국어 순서</span></div>
+ <aside class="nt"><h3>강사 노트 · 짚어 줄 핵심</h3><ul><li>소리를 끄고 보는 사람이 많아서 자막이 있어야 내용이 전달돼요</li><li>자동 캡션은 이름·지명·기관명을 자주 틀려요. 꼭 한 번 읽어 보기</li><li>자막 모양을 먼저 하나 정하면 나머지도 똑같이 맞춰져요</li></ul></aside>
 </section>
 
 <section class="s">
@@ -530,7 +552,8 @@ th{font-weight:700;background:var(--panel)}
   </tbody>
  </table>
  <p class="small">왕관·다이아몬드 표시가 있는 효과는 유료예요. 쓰면 저장이 막힐 수 있어요.</p>
- <div class="vids"><span class="vl">예시 영상</span><button class="vb" data-id="p33DteU7nFg" data-t="1923" data-n="화면 전환"><span class="vt"></span><span><b>화면 전환</b><small>32:03부터 · 비됴클래스</small></span></button><button class="vb" data-id="p33DteU7nFg" data-t="2062" data-n="애니메이션"><span class="vt"></span><span><b>애니메이션</b><small>34:22부터 · 비됴클래스</small></span></button><button class="vb" data-id="p33DteU7nFg" data-t="2142" data-n="색 보정"><span class="vt"></span><span><b>색 보정</b><small>35:42부터 · 비됴클래스</small></span></button></div>
+ <div class="vids"><span class="vl">예시 영상</span><button class="vb" data-id="p33DteU7nFg" data-t="1923" data-n="화면 전환" data-p="조각 사이 흰 네모를 눌러 고르는 모습"><span class="vt"></span><span><b>화면 전환</b><small>32:03부터 · 비됴클래스</small></span></button><span class="vp">볼 곳: 조각 사이 흰 네모를 눌러 고르는 모습</span></div>
+ <aside class="nt"><h3>강사 노트 · 짚어 줄 핵심</h3><ul><li>효과는 적을수록 깔끔. 전환은 한 영상에 1~2개면 충분</li><li>오늘은 선택. 기본 완성이 먼저입니다</li></ul></aside>
 </section>
 
 <section class="s">
@@ -554,7 +577,8 @@ th{font-weight:700;background:var(--panel)}
    <p><b>끝</b>: 희미하게(페이드 아웃) 1초</p>
    <p class="small">말소리 없는 영상이면 모든 영상 클립 음소거 후 음악 볼륨 그대로</p></div>
  </div>
- <div class="vids"><span class="vl">예시 영상</span><button class="vb" data-id="p33DteU7nFg" data-t="2393" data-n="효과음·배경음악"><span class="vt"></span><span><b>효과음·배경음악</b><small>39:53부터 · 비됴클래스</small></span></button></div>
+ <div class="vids"><span class="vl">예시 영상</span><button class="vb" data-id="p33DteU7nFg" data-t="2393" data-n="배경음악 넣기" data-p="음악 고르기와 소리 크기 조절"><span class="vt"></span><span><b>배경음악 넣기</b><small>39:53부터 · 비됴클래스</small></span></button><span class="vp">볼 곳: 음악 고르기와 소리 크기 조절</span></div>
+ <aside class="nt"><h3>강사 노트 · 짚어 줄 핵심</h3><ul><li>말소리가 있으면 음악은 작게(20~30). 말이 안 들리면 실패</li><li>말소리 없는 영상은 원래 소리 끄고 음악만</li><li>기관 계정에 공개할 땐 음악 저작권 확인</li></ul></aside>
 </section>
 
 <section class="s">
@@ -573,7 +597,8 @@ th{font-weight:700;background:var(--panel)}
   <div class="ex"><h3>저장 전 마지막 확인</h3>
    <p>전체 시간 약 <b>00:18</b></p><p>첫 화면에 제목 보임</p><p>사람 컷에 자막 보임</p><p>맨 끝 엔딩 조각 없음</p><p>화질 <b>720p · 30fps</b></p></div>
  </div>
- <div class="vids"><span class="vl">예시 영상</span><button class="vb" data-id="p8qlKPl50Cw" data-t="0" data-n="캡컷 저장과 필수 설정"><span class="vt"></span><span><b>캡컷 저장과 필수 설정</b><small>처음부터 · 무궁화쌤</small></span></button></div>
+ <div class="vids"><span class="vl">예시 영상</span><button class="vb" data-id="p8qlKPl50Cw" data-t="0" data-n="캡컷 저장하기" data-p="저장 전에 확인하는 설정"><span class="vt"></span><span><b>캡컷 저장하기</b><small>처음부터 · 무궁화쌤</small></span></button><span class="vp">볼 곳: 저장 전에 확인하는 설정</span></div>
+ <aside class="nt"><h3>강사 노트 · 짚어 줄 핵심</h3><ul><li>저장 중에 화면을 끄거나 다른 앱으로 가면 멈출 수 있어요</li><li>저장 후 사진첩에서 꼭 다시 재생해 보기</li></ul></aside>
 </section>
 
 <section class="s">
@@ -590,7 +615,7 @@ th{font-weight:700;background:var(--panel)}
   <li>무료 회원은 워터마크 없는 저장에 <b>횟수 제한</b>이 있을 수 있어요. 화면에 남은 횟수가 나와요.</li>
  </ul></div>
  <p class="small">인스타그램·유튜브는 올릴 때 화질이 자동으로 낮아지니 높일 필요가 없어요.</p>
- <div class="vids"><span class="vl">예시 영상</span><button class="vb" data-id="nBFrlcDyWis" data-t="0" data-n="캡컷 로고 없애기"><span class="vt"></span><span><b>캡컷 로고 없애기</b><small>처음부터 · Gertrude 거트루드</small></span></button></div>
+ <aside class="nt"><h3>강사 노트 · 짚어 줄 핵심</h3><ul><li>휴대폰 화면에선 720p와 1080p 차이를 크게 느끼기 어려워요</li><li>무료 횟수를 아끼려면 720p</li></ul></aside>
 </section>
 
 <section class="s part">
@@ -614,7 +639,7 @@ th{font-weight:700;background:var(--panel)}
   </div>
   <div class="card"><h3>좋은 썸네일</h3><p>사람 얼굴이나 행사 현장이 크게</p><p>제목 글자가 함께 보이는 장면</p><p>어둡거나 흔들린 장면은 피하기</p></div>
  </div>
- <div class="vids"><span class="vl">예시 영상</span><button class="vb" data-id="p8qlKPl50Cw" data-t="0" data-n="썸네일 지정해서 저장"><span class="vt"></span><span><b>썸네일 지정해서 저장</b><small>처음부터 · 무궁화쌤</small></span></button></div>
+ <aside class="nt"><h3>강사 노트 · 짚어 줄 핵심</h3><ul><li>썸네일은 영상의 간판. 사람 얼굴이나 현장이 크게 보이는 장면</li><li>썸네일 이미지에 제목 글자가 보이면 더 좋아요</li></ul></aside>
 </section>
 
 <section class="s">
@@ -637,7 +662,8 @@ th{font-weight:700;background:var(--panel)}
    <button class="cp" data-copy="upText">복사하기</button></div>
  </div>
  <div class="coach"><h3>강사 확인</h3><ul><li>세로 영상이면 자동으로 쇼츠가 됨 (3분까지)</li><li>채널이 없다는 창이 뜨면 "채널 만들기"로 이름만 정하고 진행</li><li>실제 공개는 기관 내부 확인 후에</li><li>로그인 안 된 분은 카카오톡 "나와의 채팅"으로 대체</li></ul></div>
- <div class="vids"><span class="vl">예시 영상</span><button class="vb" data-id="WBm7wc_TFoE" data-t="0" data-n="유튜브 앱으로 쇼츠 올리기"><span class="vt"></span><span><b>유튜브 앱으로 쇼츠 올리기</b><small>처음부터 · 차근차근 IT</small></span></button><button class="vb" data-id="nbv_j-kvNiQ" data-t="0" data-n="유튜브 앱만으로 쇼츠 만들고 올리기"><span class="vt"></span><span><b>유튜브 앱만으로 쇼츠 만들고 올리기</b><small>처음부터 · 남시언 콘텐츠랩</small></span></button></div>
+ <div class="vids"><span class="vl">예시 영상</span><button class="vb" data-id="WBm7wc_TFoE" data-t="0" data-n="유튜브 앱으로 쇼츠 올리기" data-p="업로드 화면 순서, 제목·해시태그 넣는 곳"><span class="vt"></span><span><b>유튜브 앱으로 쇼츠 올리기</b><small>처음부터 · 차근차근 IT</small></span></button><span class="vp">볼 곳: 업로드 화면 순서, 제목·해시태그 넣는 곳</span></div>
+ <aside class="nt"><h3>강사 노트 · 짚어 줄 핵심</h3><ul><li>연습은 비공개 → 기관 내부 확인 → 공개 순서</li><li>제목에 기관명·행사명을 넣어야 검색에 걸려요</li><li>설명 예시는 복사 버튼으로 복사해 고쳐 쓰기</li></ul></aside>
 </section>
 
 <section class="s">
@@ -654,6 +680,7 @@ th{font-weight:700;background:var(--panel)}
   </tbody>
  </table>
  <p class="small">모두 세로(9:16) 영상을 받으니 오늘 만든 영상 그대로 올리면 돼요. 커버는 실습 9의 썸네일을 쓰세요.</p>
+ <aside class="nt"><h3>강사 노트 · 짚어 줄 핵심</h3><ul><li>한 번 만든 영상을 여러 곳에 올릴 수 있어요</li><li>지회 단체방 공유가 가장 빠른 홍보</li></ul></aside>
 </section>
 
 <section class="s">
@@ -669,6 +696,7 @@ th{font-weight:700;background:var(--panel)}
    <tr><td><b>음악</b></td><td>경쾌한</td><td>밝은</td><td>잔잔한</td></tr>
   </tbody>
  </table>
+ <aside class="nt"><h3>강사 노트 · 짚어 줄 핵심</h3><ul><li>오늘 실습과 똑같은 틀: 멀리 → 가까이 → 사람</li><li>행사 날 이 표를 휴대폰에 띄워 두고 찍기</li></ul></aside>
 </section>
 
 <section class="s">
@@ -680,6 +708,7 @@ th{font-weight:700;background:var(--panel)}
   <div class="card"><h3>올리는 시간</h3><p>행사 당일 바로, 또는 다음 날 오전. 늦을수록 관심이 줄어요.</p></div>
   <div class="card"><h3>바쁠 땐 템플릿</h3><p>3컷 찍고 템플릿에 넣으면 1분. 마음에 든 템플릿은 즐겨찾기로 매번 같은 틀로.</p></div>
  </div>
+ <aside class="nt"><h3>강사 노트 · 짚어 줄 핵심</h3><ul><li>한 번 크게보다 꾸준히 짧게. 한 달에 1~2편이라도 정기적으로</li><li>행사 당일 올리는 게 가장 반응이 좋아요</li></ul></aside>
 </section>
 
 <section class="s">
@@ -691,6 +720,7 @@ th{font-weight:700;background:var(--panel)}
   <label><input type="checkbox"><span><b>음악을 써도 되나요?</b> 캡컷 음악 중 일부는 유튜브 등에서 저작권 안내가 뜰 수 있어요. 걱정되면 유튜브 오디오 보관함의 무료 음악 쓰기</span></label>
   <label><input type="checkbox"><span><b>제목·자막에 틀린 글자는 없나요?</b> 한 번 소리 내어 읽어 보기</span></label>
  </div>
+ <aside class="nt"><h3>강사 노트 · 짚어 줄 핵심</h3><ul><li>얼굴이 나오는 분께는 말로라도 동의 받기</li><li>배경에 서류·명단·화면 속 개인정보가 비치지 않는지 확인</li></ul></aside>
 </section>
 
 <section class="s">
@@ -740,6 +770,7 @@ th{font-weight:700;background:var(--panel)}
 </section>
 
 </main>
+<button class="ntb" id="ntb" aria-pressed="false">강사 노트 보기 (N)</button>
 <nav class="nav" aria-label="슬라이드 이동">
  <button id="prev" aria-label="이전 슬라이드">‹</button>
  <output id="pg">1</output>
@@ -769,7 +800,7 @@ th{font-weight:700;background:var(--panel)}
   if(inl)b.querySelector('.vt').style.backgroundImage='url(https://i.ytimg.com/vi/'+b.dataset.id+'/mqdefault.jpg)';
   b.addEventListener('click',()=>{
    const id=b.dataset.id,t=+b.dataset.t,url='https://www.youtube.com/watch?v='+id+(t?'&t='+t+'s':'');
-   document.getElementById('vtitle').textContent=b.dataset.n+' · '+b.querySelector('small').textContent;
+   document.getElementById('vtitle').textContent=b.dataset.n+' · '+b.querySelector('small').textContent+(b.dataset.p?' — 볼 곳: '+b.dataset.p:'');
    document.getElementById('vlink').href=url;
    vf.innerHTML='';
    if(inl){const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0&playsinline=1'+(t?'&start='+t:'');f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.title=b.dataset.n;vf.appendChild(f)}
@@ -781,9 +812,13 @@ th{font-weight:700;background:var(--panel)}
  document.getElementById('vx').onclick=closeV;
  vm.addEventListener('click',e=>{if(e.target===vm)closeV()});
  for(const b of document.querySelectorAll('.cp')){b.addEventListener('click',async()=>{const t=document.getElementById(b.dataset.copy).textContent;try{await navigator.clipboard.writeText(t);b.textContent='복사했어요'}catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById(b.dataset.copy));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);b.textContent='선택됨: 길게 눌러 복사'}setTimeout(()=>b.textContent='복사하기',2500)})}
+ const ntb=document.getElementById('ntb');
+ const setN=on=>{document.body.classList.toggle('notes',on);ntb.setAttribute('aria-pressed',on);ntb.textContent=on?'강사 노트 숨기기 (N)':'강사 노트 보기 (N)';try{localStorage.setItem('nt',on?'1':'0')}catch(e){}};
+ ntb.onclick=()=>setN(!document.body.classList.contains('notes'));
+ try{if(localStorage.getItem('nt')==='1')setN(true)}catch(e){}
  const cur=()=>Math.round(deck.scrollLeft/deck.clientWidth);
  const go=i=>{i=Math.max(0,Math.min(slides.length-1,i));deck.scrollTo({left:i*deck.clientWidth,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
- const upd=()=>{const i=cur();pg.textContent=(i+1)+' / '+slides.length;bar.style.width=((i+1)/slides.length*100)+'%'};
+ const upd=()=>{const i=cur();slides.forEach((x,j)=>x.classList.toggle('cur',j===i));pg.textContent=(i+1)+' / '+slides.length;bar.style.width=((i+1)/slides.length*100)+'%'};
  deck.addEventListener('scroll',upd,{passive:true});
  document.getElementById('prev').onclick=()=>go(cur()-1);
  document.getElementById('next').onclick=()=>go(cur()+1);
@@ -792,6 +827,7 @@ th{font-weight:700;background:var(--panel)}
   if(e.target.closest&&e.target.closest('input'))return;
   if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(cur()+1)}
   else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(cur()-1)}
+  else if(e.key==='n'||e.key==='N')ntb.click();
   else if(e.key==='Home')go(0);else if(e.key==='End')go(slides.length-1);
  });
  addEventListener('resize',()=>go(cur()));
